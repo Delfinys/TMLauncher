@@ -1,0 +1,179 @@
+{
+  "$schema": "./launcher.schema.json",
+  "brand": {
+    "name": "Тихомирье.Рф",
+    "tagline": "Официальный лаунчер",
+    "logo": "pack://application:,,,/Assets/Brand/logo.png",
+    "background": "pack://application:,,,/Assets/Brand/background.png",
+    "heroImage": "pack://application:,,,/Assets/Brand/hero-ghast.png",
+    "accent": "#c58933",
+    "accent2": "#b35431",
+    "version": "1.1.0"
+  },
+  "social": {
+    "discord": "https://discord.gg/PLACEHOLDER",
+    "telegram": "https://t.me/PLACEHOLDER",
+    "max": "https://max.ru/PLACEHOLDER",
+    "site": "https://xn--e1afapjojz1e.xn--p1ai/",
+    "store": "https://tikhomirye.trademc.org/",
+    "support": ""
+  },
+  "server": {
+    "displayHost": "mc.тихомирье.рф",
+    "connectHost": "mc.xn--e1afapjojz1e.xn--p1ai",
+    "port": 25822,
+    "autoConnect": true,
+    "showStatus": true,
+    "pingIntervalSeconds": 60,
+    "authMe": {
+      "enabled": true,
+      "autoRegister": true
+    }
+  },
+  "game": {
+    "version": "26.2",
+    "loader": "fabric",
+    "loaderVersion": "0.20.1",
+    "ramMb": 4096,
+    "minRamMb": 1024,
+    "javaPath": "auto",
+    "width": 1280,
+    "height": 720,
+    "fullScreen": false,
+    "jvmArgs": [
+      "-XX:+UseG1GC",
+      "-XX:+UnlockExperimentalVMOptions",
+      "-XX:G1NewSizePercent=20",
+      "-XX:G1ReservePercent=20",
+      "-XX:MaxGCPauseMillis=50",
+      "-XX:G1HeapRegionSize=16M"
+    ],
+    "gameDirectory": "",
+    "autoInstallMods": true
+  },
+  "auth": {
+    "allowOffline": true,
+    "allowMicrosoft": true,
+    "microsoftClientId": "",
+    "defaultMode": "offline"
+  },
+  "mods": {
+    "enabled": true,
+    "removeUnlisted": false,
+    "strictIntegrity": false,
+    "required": [
+      { "slug": "fabric-api", "name": "Fabric API", "version": "latest", "required": true },
+      { "slug": "sodium", "name": "Sodium", "version": "latest", "required": true },
+      { "slug": "sodium-extra", "name": "Sodium Extra", "version": "latest", "required": true },
+      { "slug": "iris", "name": "Iris Shaders", "version": "latest", "required": true },
+      { "slug": "lambdynamiclights", "name": "LambDynamicLights", "version": "latest", "required": true },
+      { "slug": "plasmo-voice", "name": "Plasmo Voice", "version": "latest", "required": true },
+      { "slug": "lithium", "name": "Lithium", "version": "latest", "required": true },
+      { "slug": "ferrite-core", "name": "FerriteCore", "version": "latest", "required": true },
+      { "slug": "entityculling", "name": "Entity Culling", "version": "latest", "required": true },
+      { "slug": "krypton", "name": "Krypton", "version": "latest", "required": true },
+      { "slug": "modmenu", "name": "Mod Menu", "version": "latest", "required": true },
+      { "slug": "yacl", "name": "YACL", "version": "latest", "required": true },
+      { "slug": "cloth-config", "name": "Cloth Config API", "version": "latest", "required": true },
+      { "slug": "malilib", "name": "MaLiLib", "version": "latest", "required": true },
+      { "slug": "minihud", "name": "MiniHUD", "version": "latest", "required": true }
+    ]
+  },
+  "updates": {
+    "manifestUrl": "https://xn--e1afapjojz1e.xn--p1ai/updates/launcher.json",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA1rpobgtR0vvTInQW6Q+U\n9IbHv2NjjkB55uOtrzbSLIOPfsLBeShGJg7CQ1WPzctvtfzkbwg+SozRiDjTiYT2\nK8b0BIKBAIIgCj9gNvCUjur1OIacsn0hBZ6MfGRi1XZZ0KQ3Qk19K3JaoADFAoh4\nON53KtHTQUNh0+mblbJjObbVsgOJjxJu2d2xHllh4ZvU88nNitSGIFXaVMLthu4o\ng3SEXtJh6G+tcTcoPxk5bNwjayYr5FXuwXToXQmqsw68NEONnWCxsX/9aYQev0U+\n9NWYxiFBcJ4pus9dMq9QyG78e8jq5q5iRBOj0nev8Co2VicAzs8sYh97rSk5tkWc\n2TxUbrkPRUwbKTOEAKdmNbCvRGwMySOZE4JIWK9CoRc4tZDA7iIs6f52zfTyrbaN\nUccdNFid1gDwFDPlpjlqbS3XiNbBk7Tz++b/DfCK4++cTAMdLx5ptnkpZ0MdP/Cr\nRDzr2LToO1Kf/36v/ZOqZmOH9kB8/ZtA/AwQHJhj7tG5AgMBAAE=\n-----END PUBLIC KEY-----",
+    "checkOnStartup": true,
+    "checkIntervalMinutes": 60,
+    "requestTimeoutSeconds": 20,
+    "channel": "stable"
+  },
+  "news": {
+    "enabled": true,
+    "apiUrl": "https://tm.local/api/news",
+    "pageUrl": "https://tm.local/news",
+    "refreshMinutes": 15,
+    "maxItems": 3,
+    "requestTimeoutSeconds": 20,
+    "placeholders": [
+      {
+        "title": "Открытие нового сезона",
+        "date": "5 декабря",
+        "publishedAt": "2026-12-05T20:00:00+03:00",
+        "tag": "ивент",
+        "summary": "Суббота, 20:00 по МСК. Новые территории, ивенты и награды для всех, кто заходит в игру.",
+        "url": "https://тихомирье.рф/news"
+      },
+      {
+        "title": "Обновление сборки",
+        "date": "2 декабря",
+        "publishedAt": "2026-12-02T12:00:00+03:00",
+        "tag": "обновление",
+        "summary": "Клиент обновлён до Minecraft 26.2 и Fabric 0.20.1. Все моды проверены по SHA-512 и подтянутся сами.",
+        "url": "https://тихомирье.рф/news"
+      },
+      {
+        "title": "У нас дышится легко…",
+        "date": "28 ноября",
+        "publishedAt": "2026-11-28T18:00:00+03:00",
+        "tag": "важно",
+        "summary": "Ванильный мир без лишнего: стабильный сервер, честный вайб и большие возможности. Заходи, осмотрись, оставайся.",
+        "url": "https://тихомирье.рф/news"
+      }
+    ]
+  },
+  "ui": {
+    "language": "ru",
+    "texts": {
+      "home.hero.badge": "ОФИЦИАЛЬНЫЙ ЛАУНЧЕР",
+      "home.hero.buy": "Купить доступ",
+      "home.hero.description": "Ванильный мир майнкрафта. Стабильный сервер, вайб оригинальной ванилы, большие возможности.\nПриключения ждут!\nЗаходи - «У нас дышится легко…»",
+      "home.hero.copyAddress": "Скопировать адрес",
+      "home.hero.site": "Сайт проекта",
+      "home.hero.refresh": "Обновить",
+      "home.hero.ping": "пинг",
+      "home.account.title": "АККАУНТ",
+      "home.account.nickname": "Ник в игре",
+      "home.account.login": "Войти",
+      "home.account.microsoft": "Microsoft",
+      "home.account.deviceCode": "Войти по коду устройства",
+      "home.account.logout": "Выйти",
+      "home.account.serverPassword": "ПАРОЛЬ НА СЕРВЕРЕ",
+      "home.account.remember": "Запомнить пароль",
+      "home.account.autoRegister": "регистрация автоматом",
+      "home.account.passwordHint": "Хранится в Windows DPAPI и передаётся только игре. Пусто — вход вручную.",
+      "home.account.guest": "Гость",
+      "home.account.offline": "Офлайн",
+      "home.account.notLoggedIn": "Вход не выполнен",
+      "home.account.lastNick": "Последний ник: {0}",
+      "home.account.loggedInAs": "Вы вошли как {0}",
+      "home.server.label": "СЕРВЕР",
+      "home.server.autoConnect": "автоподключение",
+      "home.play.button": "Играть",
+      "home.play.cancel": "Отмена",
+      "home.play.repair": "Проверить файлы",
+      "home.play.folder": "Папка игры",
+      "home.status.installed": "Клиент установлен и готов к запуску",
+      "home.status.notInstalled": "Первый запуск скачает клиент автоматически",
+      "home.build.title": "Сборка",
+      "home.build.description": "Обязательные моды ставятся и обновляются автоматически перед запуском.",
+      "home.build.modsCount": "Автомод: {0} шт.",
+      "home.build.modsDisabled": "Автомоды выключены",
+      "home.news.title": "Новости",
+      "home.news.refresh": "Обновить",
+      "home.news.all": "Все новости",
+      "home.news.readMore": "Читать",
+      "home.news.demoNote": "Показаны примеры новостей — свежие подтянутся с сайта.",
+      "home.news.empty": "Новостей пока нет.",
+      "home.news.loadError": "Не удалось загрузить новости.",
+      "home.footer.note": "Сборка и моды проверяются по SHA-512. Сервер использует AuthMe + FastLogin: подходят и пиратские, и лицензионные аккаунты.",
+      "nav.home": "Главная",
+      "nav.mods": "Моды",
+      "nav.settings": "Настройки",
+      "nav.console": "Консоль",
+      "server.status.checking": "Проверка…",
+      "server.status.online": "Сервер онлайн",
+      "server.status.offline": "Сервер оффлайн",
+      "server.addressCopied": "Адрес сервера скопирован"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.binlog
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Release artifacts and keys — never commit
+release/
+*.pem
+*.key
+updates.json.sig
+
+# Local tooling
+*.log
+mods-src/**/build/

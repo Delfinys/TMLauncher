@@ -1,0 +1,65 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Tmlauncher.App</RootNamespace>
+    <AssemblyName>Tmlauncher</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Brand\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <!-- Версия лаунчера: из неё UpdateService.CurrentVersion и манифест обновлений. -->
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <InformationalVersion>1.1.0</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tmlauncher.Core\Tmlauncher.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Апдейтер собирается вместе с лаунчером и попадает в выходную/публикуемую папку.
+       Release-публикация включает его в манифест обновлений. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Tmlauncher.Updater\Tmlauncher.Updater.csproj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true"
+                      Private="false" />
+  </ItemGroup>
+
+  <Target Name="CopyUpdaterToOutput" AfterTargets="Build">
+    <ItemGroup>
+      <UpdaterOutput Include="..\Tmlauncher.Updater\bin\$(Configuration)\net10.0\Tmlauncher.Updater.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(UpdaterOutput)"
+          DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true"
+          Condition="'$(OutDir)' != ''" />
+  </Target>
+
+  <ItemGroup>
+    <Resource Include="Assets\**\*.png" />
+    <Resource Include="Assets\**\*.jpg" />
+    <Resource Include="Assets\**\*.ico" />
+    <Resource Include="Assets\**\*.ttf" />
+    <Resource Include="Assets\**\*.otf" />
+    <None Include="Assets\Fonts\OFL-*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Assets\Mods\*.jar" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\launcher.json" Link="launcher.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\launcher.schema.json" Link="launcher.schema.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

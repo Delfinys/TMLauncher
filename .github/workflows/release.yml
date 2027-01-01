@@ -1,0 +1,87 @@
+name: Release launcher
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия релиза (например 1.1.0). Пусто — из Tmlauncher.App.csproj'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-launcher
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: windows-latest
+    env:
+      RELEASE_VERSION: ${{ github.event.inputs.version || (startsWith(github.ref_name, 'v') && github.ref_name || '') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Run tests
+        run: dotnet test tests/Tmlauncher.Core.Tests/Tmlauncher.Core.Tests.csproj --nologo
+
+      - name: Publish release (win-x64, self-contained) and sign manifest
+        shell: pwsh
+        env:
+          UPDATES_SIGNING_KEY: ${{ secrets.UPDATES_SIGNING_KEY }}
+        run: |
+          $version = $env:RELEASE_VERSION
+          if ($version -match '^v\d') { $version = $version.Substring(1) }
+          $args = @{ Notes = ''; OutDir = "${{ github.workspace }}\release" }
+          if ($version) {
+            $args.Version = $version
+            $args.Notes = "Релиз $version"
+          } else {
+            $args.Notes = 'Релиз из Tmlauncher.App.csproj'
+          }
+          ./scripts/publish-release.ps1 @args
+
+      - name: Check signing key is present
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${{ github.workspace }}\release\updates.json.sig")) {
+            throw 'updates.json.sig не создан — проверьте секрет UPDATES_SIGNING_KEY.'
+          }
+
+      - name: Deploy to VPS
+        shell: pwsh
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY || secrets.SSH_PRIVATE_KEY }}
+        run: |
+          $keyPath = Join-Path $env:RUNNER_TEMP 'deploy_key'
+          [IO.File]::WriteAllText($keyPath, $env:VPS_SSH_KEY, (New-Object Text.UTF8Encoding($false)))
+          icacls $keyPath /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
+
+          $target = '/home/tichomirye/htdocs/xn--e1afapjojz1e.xn--p1ai'
+          $rel = "${{ github.workspace }}\release"
+
+          # Версионные файлы и апдейтер — в downloads, манифест — в updates.
+          scp -i $keyPath -o StrictHostKeyChecking=accept-new `
+            "$rel\downloads\*" "${env:VPS_USER}@${env:VPS_HOST}:$target/downloads/"
+          if ($LASTEXITCODE -ne 0) { throw "scp downloads failed ($LASTEXITCODE)" }
+
+          scp -i $keyPath -o StrictHostKeyChecking=accept-new `
+            "$rel\updates.json" "$rel\updates.json.sig" "${env:VPS_USER}@${env:VPS_HOST}:$target/updates/"
+          if ($LASTEXITCODE -ne 0) { throw "scp updates failed ($LASTEXITCODE)" }
+
+          # Права на чтение всем (файлы публичные, секретов в них нет).
+          ssh -i $keyPath -o StrictHostKeyChecking=accept-new "${env:VPS_USER}@${env:VPS_HOST}" `
+            "chmod -R a+rX $target/downloads $target/updates"
+          if ($LASTEXITCODE -ne 0) { throw "ssh chmod failed ($LASTEXITCODE)" }

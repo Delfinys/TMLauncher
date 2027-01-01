@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Тихомирье.Рф — конфигурация лаунчера",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "brand": {
+      "type": "object",
+      "description": "Название, фон, логотип и фирменные цвета.",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "logo": { "type": "string", "description": "pack:// URI, https:// URL или путь относительно папки лаунчера" },
+        "background": { "type": "string", "description": "pack:// URI, https:// URL или путь относительно папки лаунчера" },
+        "heroImage": { "type": "string", "description": "Иллюстрация на главной рядом с описанием сервера. Пусто — скрыта." },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accent2": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "version": { "type": "string" }
+      }
+    },
+    "social": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "discord": { "type": "string" },
+        "telegram": { "type": "string" },
+        "max": { "type": "string" },
+        "site": { "type": "string" },
+        "store": { "type": "string", "description": "Ссылка на магазин / покупку доступа" },
+        "support": { "type": "string" }
+      }
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "displayHost": { "type": "string" },
+        "connectHost": { "type": "string", "description": "Punycode-хост или IP для подключения из Java. Если DNS домена не работает, укажите IP сервера." },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "autoConnect": { "type": "boolean" },
+        "showStatus": { "type": "boolean" },
+        "pingIntervalSeconds": { "type": "integer", "minimum": 10 },
+        "authMe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Передавать пароль моду автовхода AuthMe." },
+            "autoRegister": { "type": "boolean", "description": "Автоматически регистрировать новый аккаунт тем же паролем." }
+          }
+        }
+      }
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string", "examples": ["26.2"] },
+        "loader": { "type": "string", "enum": ["fabric", "vanilla"] },
+        "loaderVersion": { "type": "string" },
+        "ramMb": { "type": "integer", "minimum": 1024, "maximum": 32768 },
+        "minRamMb": { "type": "integer", "minimum": 512 },
+        "javaPath": { "type": "string" },
+        "width": { "type": "integer", "minimum": 320 },
+        "height": { "type": "integer", "minimum": 240 },
+        "fullScreen": { "type": "boolean" },
+        "jvmArgs": { "type": "array", "items": { "type": "string" } },
+        "gameDirectory": { "type": "string" },
+        "autoInstallMods": { "type": "boolean" }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowOffline": { "type": "boolean" },
+        "allowMicrosoft": { "type": "boolean" },
+        "microsoftClientId": { "type": "string" },
+        "defaultMode": { "type": "string", "enum": ["offline", "microsoft"] }
+      }
+    },
+    "mods": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "removeUnlisted": { "type": "boolean" },
+        "strictIntegrity": { "type": "boolean" },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slug"],
+            "properties": {
+              "slug": { "type": "string" },
+              "name": { "type": "string" },
+              "version": { "type": "string", "default": "latest" },
+              "required": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "updates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manifestUrl": { "type": "string" },
+        "publicKey": { "type": "string" },
+        "checkOnStartup": { "type": "boolean" },
+        "checkIntervalMinutes": { "type": "integer", "minimum": 0 },
+        "requestTimeoutSeconds": { "type": "integer", "minimum": 1 },
+        "channel": { "type": "string", "enum": ["stable", "beta"] }
+      }
+    },
+    "news": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "apiUrl": { "type": "string" },
+        "pageUrl": { "type": "string" },
+        "refreshMinutes": { "type": "integer", "minimum": 0 },
+        "maxItems": { "type": "integer", "minimum": 1 },
+        "requestTimeoutSeconds": { "type": "integer", "minimum": 1 },
+        "placeholders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "summary": { "type": "string" },
+              "date": { "type": "string" },
+              "publishedAt": { "type": "string", "description": "ISO 8601; по убыванию сортируются новости" },
+              "tag": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string" },
+        "texts": {
+          "type": "object",
+          "description": "Тексты интерфейса: ключ → значение. См. UiTextDefaults в коде.",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

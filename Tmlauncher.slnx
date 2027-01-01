@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Tmlauncher.App/Tmlauncher.App.csproj" />
+  <Project Path="src/Tmlauncher.Core/Tmlauncher.Core.csproj" />
+  <Project Path="src/Tmlauncher.Updater/Tmlauncher.Updater.csproj" />
+  <Project Path="tests/Tmlauncher.Core.Tests/Tmlauncher.Core.Tests.csproj" />
+</Solution>
