@@ -68,20 +68,24 @@ jobs:
           $keyPath = Join-Path $env:RUNNER_TEMP 'deploy_key'
           [IO.File]::WriteAllText($keyPath, $env:VPS_SSH_KEY, (New-Object Text.UTF8Encoding($false)))
           icacls $keyPath /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
-
           $target = '/home/tichomirye/htdocs/xn--e1afapjojz1e.xn--p1ai'
           $rel = "${{ github.workspace }}\release"
+          $sshArgs = @('-i', $keyPath, '-o', 'StrictHostKeyChecking=accept-new')
 
-          # Версионные файлы и апдейтер — в downloads, манифест — в updates.
-          scp -i $keyPath -o StrictHostKeyChecking=accept-new `
-            "$rel\downloads\*" "${env:VPS_USER}@${env:VPS_HOST}:$target/downloads/"
+          # На сервере манифест лежит как updates/launcher.json — ровно по updates.manifestUrl.
+          # Остальные папки: downloads/ (Tmlauncher-<version>.exe, Tmlauncher.exe, Tmlauncher.Updater.exe).
+          & ssh @sshArgs "${env:VPS_USER}@${env:VPS_HOST}" "mkdir -p $target/downloads $target/updates"
+          if ($LASTEXITCODE -ne 0) { throw "ssh mkdir failed ($LASTEXITCODE)" }
+
+          & scp @sshArgs "$rel\downloads\*" "${env:VPS_USER}@${env:VPS_HOST}:$target/downloads/"
           if ($LASTEXITCODE -ne 0) { throw "scp downloads failed ($LASTEXITCODE)" }
 
-          scp -i $keyPath -o StrictHostKeyChecking=accept-new `
-            "$rel\updates.json" "$rel\updates.json.sig" "${env:VPS_USER}@${env:VPS_HOST}:$target/updates/"
-          if ($LASTEXITCODE -ne 0) { throw "scp updates failed ($LASTEXITCODE)" }
+          & scp @sshArgs "$rel\updates.json" "${env:VPS_USER}@${env:VPS_HOST}:$target/updates/launcher.json"
+          if ($LASTEXITCODE -ne 0) { throw "scp manifest failed ($LASTEXITCODE)" }
+
+          & scp @sshArgs "$rel\updates.json.sig" "${env:VPS_USER}@${env:VPS_HOST}:$target/updates/launcher.json.sig"
+          if ($LASTEXITCODE -ne 0) { throw "scp manifest.sig failed ($LASTEXITCODE)" }
 
           # Права на чтение всем (файлы публичные, секретов в них нет).
-          ssh -i $keyPath -o StrictHostKeyChecking=accept-new "${env:VPS_USER}@${env:VPS_HOST}" `
-            "chmod -R a+rX $target/downloads $target/updates"
+          & ssh @sshArgs "${env:VPS_USER}@${env:VPS_HOST}" "chmod -R a+rX $target/downloads $target/updates"
           if ($LASTEXITCODE -ne 0) { throw "ssh chmod failed ($LASTEXITCODE)" }
